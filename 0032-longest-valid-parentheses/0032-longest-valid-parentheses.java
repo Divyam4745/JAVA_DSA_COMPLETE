@@ -1,34 +1,49 @@
 class Solution {
     public int longestValidParentheses(String s) {
-        int left = 0, right = 0, maxLength = 0;
-        int n = s.length();
+        
+        int open=0;
+        int close=0;
+        int maxlen=0;
 
-        // Left to right
-        for (int i = 0; i < n; i++) {
-            if (s.charAt(i) == '(') left++;
-            else right++;
-
-            if (left == right) {
-                maxLength = Math.max(maxLength, 2 * right);
-            } else if (right > left) {
-                left = right = 0;
+        //left to right case
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(ch=='('){
+                open++;
+            }
+            else{
+                close++;
+            }
+            //check invalid or valid case
+            if(close>open){
+                //invalid
+                //reset
+                open=0;
+                close=0;
+            }
+            else if(open == close){
+                //valid
+                maxlen=Math.max(maxlen,2*close);
             }
         }
-
-        left = right = 0;
-
-        // Right to left
-        for (int i = n - 1; i >= 0; i--) {
-            if (s.charAt(i) == '(') left++;
-            else right++;
-
-            if (left == right) {
-                maxLength = Math.max(maxLength, 2 * left);
-            } else if (left > right) {
-                left = right = 0;
+        //right to left 
+        open=0;
+        close=0;
+        for(int i=s.length()-1;i>=0;i--){
+            char ch = s.charAt(i);
+            if(ch=='('){
+                open++;
+            }else{
+                close++;
+            }
+            if(open>close){
+                //invalid case
+                open=0;
+                close=0;
+            }else if(open == close){
+                maxlen= Math.max(maxlen,2 * open);
             }
         }
-
-        return maxLength;
+        return maxlen;
     }
 }
